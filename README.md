@@ -1,187 +1,166 @@
 # GitHub Total Manager MCP
 
-> MCP server para gestionar repositorios GitHub mediante el Model Context Protocol
+> **Gestor integral de GitHub para Agentes de IA mediante el Model Context Protocol (MCP)**
 
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://modelcontextprotocol.io)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://modelcontextprotocol.io)
+[![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 ## 📋 Descripción
 
-**GitHub Total Manager** es un servidor MCP (Model Context Protocol) que permite interactuar con repositorios de GitHub a través de herramientas conversacionales. Proporciona funcionalidades para consultar issues, crear pull requests, gestionar ramas y más, todo desde tu asistente de IA favorito.
+**GitHub Total Manager** es un servidor MCP (Model Context Protocol) robusto y eficiente diseñado para dotar a tus asistentes de IA (como Claude Desktop, OpenCode, etc.) de capacidades avanzadas para interactuar con la plataforma GitHub.
 
-## ✨ Características
+Este servidor permite realizar operaciones de lectura y escritura de forma segura, desde consultar el estado de tus repositorios hasta gestionar el ciclo de vida completo de issues, ramas y pull requests, todo a través de una interfaz de lenguaje natural.
 
-- 🔍 **Consultas de repositorios**: Lista tus repos, issues, milestones y ramas
-- 🎯 **Búsqueda avanzada**: Encuentra issues específicas por contenido o título
-- ✏️ **Gestión de issues**: Crea, actualiza y gestiona issues con etiquetas
-- 🌿 **Control de ramas**: Lista y elimina ramas remotas
-- 🔀 **Pull Requests**: Crea PRs directamente desde el MCP
-- 🔐 **Autenticación segura**: Usa tokens de GitHub almacenados en `.env`
+## ✨ Características Principales
 
-## 🚀 Instalación
+- **🔍 Visibilidad Completa**: Consulta repositorios, ramas, milestones e issues con filtros inteligentes.
+- **🛠️ Gestión de Issues**: Ciclo completo de creación, actualización, etiquetado y búsqueda semántica de issues.
+- **🛡️ Gestión Segura de Ramas**: Creación y eliminación de ramas con protección integrada para ramas críticas (main, develop, etc.).
+- **🔀 Pull Requests**: Automatización de la creación de PRs para agilizar el flujo de trabajo.
+- **🔐 Seguridad Primero**: Manejo de credenciales mediante variables de entorno y validaciones de permisos.
+
+## 🛠️ Catálogo de Herramientas (Tools)
+
+Este servidor expone las siguientes herramientas para el modelo:
+
+### 1. Consultas y Búsqueda
+
+| Herramienta            | Descripción                                                                                                |
+| :--------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `list_my_repositories` | Obtiene una lista de todos los repositorios a los que el usuario autenticado tiene acceso.                 |
+| `get_issues`           | Recupera las últimas issues de un repositorio. Permite filtrar por estado (`open`, `closed`).              |
+| `search_issue`         | Realiza una búsqueda avanzada de issues por texto en título o descripción, devolviendo detalles completos. |
+| `list_milestones`      | Lista los hitos (milestones) disponibles en un repositorio.                                                |
+| `list_branches`        | Muestra todas las ramas existentes en un repositorio.                                                      |
+
+### 2. Gestión de Issues
+
+| Herramienta                | Descripción                                                                          | Argumentos Clave                                      |
+| :------------------------- | :----------------------------------------------------------------------------------- | :---------------------------------------------------- |
+| `create_issue`             | Crea una nueva issue simple.                                                         | `title`, `body`, `milestone_number`                   |
+| `create_issue_with_labels` | Crea una issue asignando etiquetas desde el inicio.                                  | `title`, `labels` (string separado por comas), `body` |
+| `update_issue`             | Actualiza una issue existente. Permite modificar título, cuerpo, estado y etiquetas. | `issue_number`, `state`, `labels` (lista)             |
+
+### 3. Gestión de Ramas y PRs
+
+| Herramienta           | Descripción                                                                                       | Argumentos Clave                |
+| :-------------------- | :------------------------------------------------------------------------------------------------ | :------------------------------ |
+| `delete_branch`       | Elimina una rama remota. Incluye protecciones para evitar borrar ramas principales por accidente. | `repo_name`, `branch_name`      |
+| `create_test_branch`  | Crea una rama nueva basada en otra (por defecto `main`), útil para pruebas rápidas.               | `branch_name`, `base_branch`    |
+| `manage_pull_request` | Crea un Pull Request entre dos ramas.                                                             | `title`, `head`, `base`, `body` |
+
+## 🚀 Instalación y Configuración
+
+Sigue estos pasos para poner en marcha tu servidor MCP.
 
 ### Prerrequisitos
 
-- Python 3.8 o superior
-- Token de acceso personal de GitHub ([crear aquí](https://github.com/settings/tokens))
-- Cliente MCP compatible (Claude Desktop, etc.)
+- Python 3.8 o superior.
+- Una cuenta de GitHub y un [Personal Access Token (Classic)](https://github.com/settings/tokens) con permisos de `repo`.
+- Un cliente MCP compatible (Claude Desktop, VS Code con extensión MCP, etc.).
 
-### Paso 1: Clonar el repositorio
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/TU_USUARIO/mcp-py-github.git
 cd mcp-py-github
 ```
 
-### Paso 2: Crear entorno virtual
+### 2. Configurar el entorno virtual
+
+Es una buena práctica aislar las dependencias del proyecto.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # En Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate  # En Linux/macOS
+# .venv\Scripts\activate   # En Windows
 ```
 
-### Paso 3: Instalar dependencias
+### 3. Instalar dependencias
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Paso 4: Configurar variables de entorno
+### 4. Configuración de Credenciales
 
-Crea un archivo `.env` en la raíz del proyecto:
+Crea un archivo `.env` en la raíz del proyecto basándote en el siguiente ejemplo. **Nunca compartas este archivo.**
 
 ```env
-GITHUB_TOKEN=ghp_tu_token_aqui
+GITHUB_TOKEN=ghp_tustringSuperSecretoDeGithub...
 ```
 
-> ⚠️ **Importante**: Nunca compartas tu token de GitHub. El archivo `.env` está en `.gitignore` por seguridad.
+## ⚙️ Integración con Clientes MCP
 
-## ⚙️ Configuración
+### Claude Desktop
 
-### Configuración para Claude Desktop
+Edita tu archivo de configuración `claude_desktop_config.json`:
 
-Edita el archivo de configuración de Claude Desktop:
-
-**macOS/Linux**: `~/Library/Application Support/Claude/claude_desktop_config.json`  
-**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-
-Añade la siguiente configuración:
+- **macOS/Linux**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
 
 ```json
 {
   "mcpServers": {
     "github-manager": {
-      "command": "python",
-      "args": ["/ruta/absoluta/a/mcp-py-github/src/main.py"],
-      "env": {
-        "GITHUB_TOKEN": "ghp_tu_token_aqui"
-      }
+      "command": "/rut/absoluta/a/mcp-py-github/.venv/bin/python",
+      "args": ["/ruta/absoluta/a/mcp-py-github/src/main.py"]
     }
   }
 }
 ```
 
-### Configuración para otros clientes MCP
+### OpenCode / Otros
 
-Consulta la documentación de tu cliente MCP específico. Generalmente necesitarás:
+Asegúrate de apuntar siempre al ejecutable de Python dentro de tu entorno virtual (`.venv`) y pasar la ruta absoluta a `src/main.py`.
 
-- **Comando**: `python /ruta/a/src/main.py`
-- **Variable de entorno**: `GITHUB_TOKEN`
-
-## 📖 Uso
-
-Una vez configurado, puedes usar las siguientes herramientas desde tu asistente:
-
-### Consultar repositorios
-
-```
-"Lista mis repositorios de GitHub"
-```
-
-### Ver issues
-
-```
-"Muestra las issues abiertas del repo mcp-py-github"
+```json
+{
+  "mcp": {
+    "github-manager": {
+      "type": "local",
+      "command": [
+        "/ruta/a/mcp-py-github/.venv/bin/python",
+        "/ruta/a/mcp-py-github/src/main.py"
+      ],
+      "enabled": true
+    }
+  }
+}
 ```
 
-### Buscar issues
+## 📖 Ejemplos de Uso
 
-```
-"Busca issues que mencionen 'authentication' en mi-repo"
-```
+Una vez conectado, puedes pedirle a tu asistente cosas como:
 
-### Crear issue
-
-```
-"Crea una issue en mi-repo con título 'Bug en login' y etiqueta 'bug'"
-```
-
-### Actualizar issue
-
-```
-"Actualiza la issue #15 de mi-repo, cambia el estado a 'closed'"
-```
-
-### Gestionar ramas
-
-```
-"Lista las ramas del repositorio mi-repo"
-"Elimina la rama feature/old-code de mi-repo"
-```
-
-### Crear Pull Request
-
-```
-"Crea un PR en mi-repo desde feature/nueva-funcionalidad hacia main"
-```
-
-## 🛠️ Herramientas disponibles
-
-| Herramienta | Descripción |
-|------------|-------------|
-| `list_my_repositories` | Lista todos tus repositorios |
-| `get_issues` | Consulta issues (open/closed/all) |
-| `search_issue` | Busca issues por texto |
-| `list_milestones` | Lista milestones del repo |
-| `list_branches` | Lista ramas del repositorio |
-| `create_issue` | Crea una nueva issue |
-| `update_issue` | Actualiza issue existente |
-| `delete_branch` | Elimina una rama remota |
-| `manage_pull_request` | Crea un Pull Request |
-
-## 🔒 Seguridad
-
-- **Nunca** commitees tu archivo `.env`
-- Usa tokens con los permisos mínimos necesarios
-- Revoca tokens antiguos o no utilizados
-- Considera usar tokens con expiración
+- _"Lista mis repositorios y búscame las issues abiertas en el proyecto 'mi-webapp'."_
+- _"Crea una rama llamada 'fix/login-error' basada en main en el repo 'mi-webapp'."_
+- _"Busca issues que hablen de 'autenticación' y resúmemelas."_
+- _"Crea una issue titulada 'Error 500 en endpoint /api/users' con la etiqueta 'bug' y asígnala al milestone actual."_
+- _"Genera un Pull Request de 'feature/nueva-ui' a 'main' con el título 'Rediseño del Dashboard'."_
 
 ## 🤝 Contribuciones
 
-Las contribuciones son bienvenidas. Por favor:
+¡Las contribuciones son bienvenidas! Si deseas mejorar este proyecto:
 
-1. Haz fork del proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/amazing-feature`)
-3. Commit tus cambios (`git commit -m 'Add amazing feature'`)
-4. Push a la rama (`git push origin feature/amazing-feature`)
-5. Abre un Pull Request
+1.  Haz un Fork del repositorio.
+2.  Crea una rama para tu funcionalidad (`git checkout -b feature/nueva-feature`).
+3.  Haz tus cambios y realiza commit (`git commit -m 'feat: agrega nueva capacidad'`).
+4.  Haz Push a la rama (`git push origin feature/nueva-feature`).
+5.  Abre un Pull Request.
 
-## 📝 Licencia
+## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT. Ver archivo `LICENSE` para más detalles.
+Este proyecto está bajo la Licencia [MIT](LICENSE).
 
-## 🐛 Reportar problemas
+## 📬 Contacto
 
-Si encuentras algún bug o tienes sugerencias, por favor [abre una issue](../../issues/new).
+Si tienes dudas, sugerencias o necesitas más información sobre el desarrollo de este MCP, no dudes en escribirme:
 
-## 📚 Recursos
-
-- [Documentación de MCP](https://modelcontextprotocol.io)
-- [FastMCP Documentation](https://github.com/jlowin/fastmcp)
-- [PyGithub Documentation](https://pygithub.readthedocs.io)
-- [GitHub API Reference](https://docs.github.com/rest)
+📧 **Email**: [lxalonso@gmail.com]
 
 ---
 
-Desarrollado con ❤️ usando [FastMCP](https://github.com/jlowin/fastmcp)
+_Desarrollado con ❤️ usando [FastMCP](https://github.com/jlowin/fastmcp) y la API de GitHub._

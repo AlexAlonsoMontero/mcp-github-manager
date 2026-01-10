@@ -1,4 +1,5 @@
 import os
+import json
 from typing import Optional, List
 from dotenv import load_dotenv
 from fastmcp import FastMCP
@@ -36,7 +37,9 @@ def get_issues(repo_name: str, state: str = "open") -> str:
         repo = gh.get_repo(full_name)
         issues = repo.get_issues(state=state)
         
-        output = [f"#{i.number}: {i.title} [{i.state}]" for i in issues[:10]]
+        # Convertir PaginatedList a lista y tomar primeros 10
+        issues_list = list(issues)[:10]
+        output = [f"#{i.number}: {i.title} [{i.state}]" for i in issues_list]
         return "\n".join(output) if output else f"🔎 No hay issues en {full_name}"
     except Exception as e:
         return f"❌ Error: {str(e)}"
@@ -120,8 +123,7 @@ def update_issue(
 def create_issue(
     repo_name: str, 
     title: str, 
-    body: Optional[str] = None, 
-    labels: Optional[List[str]] = None,
+    body: Optional[str] = None,
     milestone_number: Optional[int] = None
 ) -> str:
     """
@@ -129,7 +131,6 @@ def create_issue(
     :param repo_name: Nombre del repo (puedes omitir el usuario si está en el .env).
     :param title: Título de la issue.
     :param body: Descripción detallada.
-    :param labels: Lista de etiquetas (ej: ["bug", "documentation"]).
     :param milestone_number: ID numérico del milestone (opcional).
     """
     try:
@@ -138,7 +139,7 @@ def create_issue(
         # Preparar argumentos opcionales
         kwargs = {}
         if body: kwargs['body'] = body
-        if labels: kwargs['labels'] = labels
+        
         if milestone_number:
             # Buscamos el objeto milestone por su número
             milestone = repo.get_milestone(number=milestone_number)
@@ -151,14 +152,128 @@ def create_issue(
         return f"❌ Error al crear la issue: {str(e)}"
 
 @mcp.tool()
-def delete_branch(repo_name: str, branch_name: str) -> str:
-    """Borra una rama."""
+def create_issue_with_labels(
+    repo_name: str, 
+    title: str, 
+    labels: str,
+    body: Optional[str] = None,
+    milestone_number: Optional[int] = None
+) -> str:
+    """
+    Crea una nueva issue en el repositorio con etiquetas.
+    :param repo_name: Nombre del repo (puedes omitir el usuario si está en el .env).
+    :param title: Título de la issue.
+    :param labels: Etiquetas separadas por comas (ej: 'bug,documentation,enhancement').
+    :param body: Descripción detallada.
+    :param milestone_number: ID numérico del milestone (opcional).
+    """
     try:
         repo = gh.get_repo(_get_full_repo_name(repo_name))
-        repo.get_git_ref(f"heads/{branch_name}").delete()
-        return f"Rama '{branch_name}' borrada."
+        
+        # Preparar argumentos opcionales
+        kwargs = {}
+        if body: kwargs['body'] = body
+        
+        # Procesar labels - separar por comas y limpiar espacios
+        if labels:
+            labels_list = [label.strip() for label in labels.split(',') if label.strip()]
+            kwargs['labels'] = labels_list
+        
+        if milestone_number:
+            # Buscamos el objeto milestone por su número
+            milestone = repo.get_milestone(number=milestone_number)
+            kwargs['milestone'] = milestone
+
+        new_issue = repo.create_issue(title=title, **kwargs)
+        
+        # Formatear labels para el mensaje de retorno
+        labels_msg = ""
+        if 'labels' in kwargs:
+            labels_msg = f" con etiquetas: {', '.join(kwargs['labels'])}"
+        
+        return f"✅ Issue creada con éxito: #{new_issue.number} - {new_issue.html_url}{labels_msg}"
     except Exception as e:
-        return f"Error: {str(e)}"
+        return f"❌ Error al crear la issue: {str(e)}"
+
+@mcp.tool()
+def delete_branch(repo_name: str, branch_name: str) -> str:
+    """Borra una rama. Protege ramas críticas como main, master, develop."""
+    try:
+        repo = gh.get_repo(_get_full_repo_name(repo_name))
+        
+        # 1. Validar que la rama existe
+        try:
+            branch_ref = repo.get_git_ref(f"heads/{branch_name}")
+        except Exception:
+            return f"❌ Error: La rama '{branch_name}' no existe en el repositorio {repo_name}."
+        
+        # 2. Proteger ramas críticas
+        protected_branches = ['main', 'master', 'develop', 'dev', 'staging', 'production']
+        if branch_name.lower() in protected_branches:
+            return f"❌ Error: No se puede borrar la rama '{branch_name}'. Es una rama protegida. Ramas protegidas: {', '.join(protected_branches)}"
+        
+        # 3. Verificar si es la rama default del repositorio
+        default_branch = repo.default_branch
+        if branch_name == default_branch:
+            return f"❌ Error: No se puede borrar la rama '{branch_name}'. Es la rama por defecto del repositorio ({default_branch})."
+        
+        # 4. Advertencia de seguridad (confirmación implícita)
+        # En un entorno real, querrías una confirmación explícita
+        
+        # 5. Borrar la rama
+        branch_ref.delete()
+        
+        # 6. Confirmación exitosa
+        return f"✅ Rama '{branch_name}' borrada exitosamente del repositorio {repo_name}."
+        
+    except Exception as e:
+        # Manejo específico de errores comunes
+        error_str = str(e)
+        
+        if "403" in error_str:
+            return f"❌ Error de permisos: No tienes permisos para borrar la rama '{branch_name}'. Verifica que tienes acceso de escritura al repositorio."
+        elif "404" in error_str:
+            return f"❌ Error: La rama '{branch_name}' no existe o el repositorio '{repo_name}' no fue encontrado."
+        elif "409" in error_str:
+            return f"❌ Error: Conflicto al borrar la rama. Puede que tenga protección de rama activa en GitHub."
+        elif "reference already exists" in error_str.lower():
+            return f"❌ Error: Conflicto de referencias al borrar la rama."
+        else:
+            return f"❌ Error inesperado al borrar la rama '{branch_name}': {error_str}"
+
+@mcp.tool()
+def create_test_branch(repo_name: str, branch_name: str, base_branch: str = "main") -> str:
+    """Crea una rama de prueba para facilitar testing de delete_branch()."""
+    try:
+        repo = gh.get_repo(_get_full_repo_name(repo_name))
+        
+        # 1. Verificar que la rama base existe
+        try:
+            base_commit = repo.get_branch(base_branch).commit
+        except Exception:
+            return f"❌ Error: La rama base '{base_branch}' no existe."
+        
+        # 2. Verificar que la rama no existe ya
+        try:
+            repo.get_git_ref(f"heads/{branch_name}")
+            return f"⚠️ Advertencia: La rama '{branch_name}' ya existe."
+        except Exception:
+            # La rama no existe, es bueno
+            pass
+        
+        # 3. Crear la rama
+        repo.create_git_ref(f"refs/heads/{branch_name}", base_commit.sha)
+        
+        return f"✅ Rama de prueba '{branch_name}' creada exitosamente desde '{base_branch}'."
+        
+    except Exception as e:
+        error_str = str(e)
+        if "403" in error_str:
+            return f"❌ Error de permisos: No tienes permisos para crear ramas en {repo_name}."
+        elif "404" in error_str:
+            return f"❌ Error: El repositorio '{repo_name}' no fue encontrado."
+        else:
+            return f"❌ Error inesperado al crear la rama: {error_str}"
 
 @mcp.tool()
 def manage_pull_request(repo_name: str, title: str, head: str, base: str, body: str = "") -> str:
