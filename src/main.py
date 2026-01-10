@@ -12,7 +12,7 @@ gh = Github(os.getenv("GITHUB_TOKEN"))
 # Obtenemos el usuario una sola vez al arrancar
 try:
     gh_user = gh.get_user().login
-except:
+except (GithubException, Exception):
     gh_user = None
 
 # --- FUNCIÓN AUXILIAR (No es una herramienta) ---
@@ -204,7 +204,7 @@ def delete_branch(repo_name: str, branch_name: str) -> str:
         # 1. Validar que la rama existe
         try:
             branch_ref = repo.get_git_ref(f"heads/{branch_name}")
-        except Exception:
+        except GithubException:
             return f"❌ Error: La rama '{branch_name}' no existe en el repositorio {repo_name}."
         
         # 2. Proteger ramas críticas
@@ -250,14 +250,14 @@ def create_test_branch(repo_name: str, branch_name: str, base_branch: str = "mai
         # 1. Verificar que la rama base existe
         try:
             base_commit = repo.get_branch(base_branch).commit
-        except Exception:
+        except GithubException:
             return f"❌ Error: La rama base '{base_branch}' no existe."
         
         # 2. Verificar que la rama no existe ya
         try:
             repo.get_git_ref(f"heads/{branch_name}")
             return f"⚠️ Advertencia: La rama '{branch_name}' ya existe."
-        except Exception:
+        except GithubException:
             # La rama no existe, es bueno
             pass
         
