@@ -235,9 +235,9 @@ def delete_branch(repo_name: str, branch_name: str) -> str:
         elif "404" in error_str:
             return f"❌ Error: La rama '{branch_name}' no existe o el repositorio '{repo_name}' no fue encontrado."
         elif "409" in error_str:
-            return f"❌ Error: Conflicto al borrar la rama. Puede que tenga protección de rama activa en GitHub."
+            return "❌ Error: Conflicto al borrar la rama. Puede que tenga protección de rama activa en GitHub."
         elif "reference already exists" in error_str.lower():
-            return f"❌ Error: Conflicto de referencias al borrar la rama."
+            return "❌ Error: Conflicto de referencias al borrar la rama."
         else:
             return f"❌ Error inesperado al borrar la rama '{branch_name}': {error_str}"
 
