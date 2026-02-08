@@ -1,144 +1,144 @@
 # GitHub Total Manager MCP
 
-A comprehensive **Model Context Protocol (MCP) server** for managing GitHub repositories programmatically. Built with Python, this tool provides complete CRUD operations for repositories, issues, labels, milestones, branches, and pull requests through a unified MCP interface.
+Un servidor **Model Context Protocol (MCP)** integral para gestionar repositorios de GitHub mediante programación. Construido con Python, esta herramienta proporciona operaciones CRUD completas para repositorios, issues, etiquetas, milestones, ramas y pull requests a través de una interfaz MCP unificada.
 
-**Perfect for**: Developers, DevOps teams, CI/CD pipelines, and AI agents that need to automate GitHub workflows.
-
----
-
-## Table of Contents
-
-- [Quick Start](#quick-start)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Architecture Overview](#architecture-overview)
-- [Available Tools](#available-tools)
-- [Configuration](#configuration)
-- [Usage Examples](#usage-examples)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+**Perfecto para**: Desarrolladores, equipos DevOps, pipelines CI/CD y agentes de IA que necesitan automatizar flujos de trabajo de GitHub.
 
 ---
 
-## Quick Start
+## Tabla de Contenidos
+
+- [Inicio Rápido](#inicio-rápido)
+- [Características Principales](#características-principales)
+- [Stack Tecnológico](#stack-tecnológico)
+- [Requisitos Previos](#requisitos-previos)
+- [Guía de Instalación](#guía-de-instalación)
+- [Descripción de la Arquitectura](#descripción-de-la-arquitectura)
+- [Herramientas Disponibles](#herramientas-disponibles)
+- [Configuración](#configuración)
+- [Ejemplos de Uso](#ejemplos-de-uso)
+- [Solución de Problemas](#solución-de-problemas)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+
+---
+
+## Inicio Rápido
 
 ```bash
-# 1. Clone the repository
+# 1. Clonar el repositorio
 git clone https://github.com/AlexAlonsoMontero/mcp-py-github.git
 cd mcp-py-github
 
-# 2. Create virtual environment
+# 2. Crear entorno virtual
 python3 -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # En Windows: .venv\Scripts\activate
 
-# 3. Install dependencies
+# 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Configure GitHub token
+# 4. Configurar token de GitHub
 cp .env.example .env
-# Edit .env and add your GitHub Personal Access Token
-# GITHUB_TOKEN=ghp_your_token_here
+# Edita .env y añade tu Token de Acceso Personal de GitHub
+# GITHUB_TOKEN=ghp_tu_token_aqui
 
-# 5. Run the MCP server
+# 5. Ejecutar el servidor MCP
 python src/main.py
 ```
 
 ---
 
-## Key Features
+## Características Principales
 
-- **28 GitHub Management Tools** organized by category (Issues, Labels, Milestones, Branches, PRs)
-- **Complete CRUD Operations**: Create, Read, Update, Delete for all GitHub entities
-- **Smart Validation**: Hex color validation, ISO8601 date checking, protected branch detection
-- **Error Handling**: Specific, actionable error messages in Spanish and English
-- **MCP Integration**: Seamlessly integrate with Claude Desktop, OpenCode, or any MCP-compatible client
-- **No External Dependencies**: Uses PyGithub for clean GitHub API abstraction
-- **Production-Ready**: Comprehensive testing, security checks, and error recovery
-
----
-
-## Tech Stack
-
-- **Language**: Python 3.8+
-- **MCP Framework**: FastMCP 2.14.2
-- **GitHub API Client**: PyGithub 2.8.1
-- **HTTP Server**: Uvicorn 0.40.0 (via FastMCP)
-- **Configuration**: python-dotenv 1.2.1
-- **Authentication**: GitHub Personal Access Token (PAT)
+- **28 Herramientas de Gestión de GitHub** organizadas por categoría (Issues, Etiquetas, Milestones, Ramas, PRs)
+- **Operaciones CRUD Completas**: Crear, Leer, Actualizar, Eliminar para todas las entidades de GitHub
+- **Validación Inteligente**: Validación de color hexadecimal, fechas ISO8601, detección de ramas protegidas
+- **Manejo de Errores**: Mensajes de error específicos y accionables en español e inglés
+- **Integración MCP**: Se integra perfectamente con Claude Desktop, OpenCode o cualquier cliente compatible con MCP
+- **Sin Dependencias Externas Complejas**: Utiliza PyGithub para una abstracción limpia de la API de GitHub
+- **Listo para Producción**: Pruebas exhaustivas, verificaciones de seguridad y recuperación de errores
 
 ---
 
-## Prerequisites
+## Stack Tecnológico
 
-### System Requirements
-
-- **Python**: 3.8 or higher (3.11+ recommended)
-- **Git**: For cloning the repository
-- **GitHub Account**: With at least one accessible repository
-- **macOS/Linux/Windows**: Fully supported
-
-### GitHub Setup
-
-1. **Create Personal Access Token (PAT)**:
-   - Go to [GitHub Settings → Developer settings → Personal access tokens](https://github.com/settings/tokens)
-   - Click "Generate new token (classic)"
-   - Select scopes: `repo` (full control of private repositories)
-   - Copy the token (you'll only see it once!)
-
-2. **Store Securely**:
-   - Add to `.env` file in this project
-   - Never commit `.env` to version control
-   - Use separate tokens for development, staging, production
+- **Lenguaje**: Python 3.8+
+- **Framework MCP**: FastMCP 2.14.2
+- **Cliente API de GitHub**: PyGithub 2.8.1
+- **Servidor HTTP**: Uvicorn 0.40.0 (vía FastMCP)
+- **Configuración**: python-dotenv 1.2.1
+- **Autenticación**: Token de Acceso Personal de GitHub (PAT)
 
 ---
 
-## Getting Started
+## Requisitos Previos
 
-### 1. Clone the Repository
+### Requisitos del Sistema
+
+- **Python**: 3.8 o superior (se recomienda 3.11+)
+- **Git**: Para clonar el repositorio
+- **Cuenta de GitHub**: Con al menos un repositorio accesible
+- **macOS/Linux/Windows**: Completamente soportado
+
+### Configuración de GitHub
+
+1. **Crear Token de Acceso Personal (PAT)**:
+   - Ve a [Configuración de GitHub → Configuración de Desarrollador → Tokens de acceso personal](https://github.com/settings/tokens)
+   - Haz clic en "Generar nuevo token (clásico)"
+   - Selecciona permisos: `repo` (control total de repositorios privados)
+   - Copia el token (solo lo verás una vez)
+
+2. **Almacenarlo de forma Segura**:
+   - Añádelo al archivo `.env` en este proyecto
+   - Nunca hagas commit del archivo `.env` al control de versiones
+   - Utiliza tokens separados para desarrollo, staging y producción
+
+---
+
+## Guía de Instalación
+
+### 1. Clonar el Repositorio
 
 ```bash
 git clone https://github.com/AlexAlonsoMontero/mcp-py-github.git
 cd mcp-py-github
 ```
 
-### 2. Set Up Python Environment
+### 2. Configurar el Entorno Python
 
 ```bash
-# Create virtual environment
+# Crear entorno virtual
 python3 -m venv .venv
 
-# Activate it
+# Activarlo
 source .venv/bin/activate
-# On Windows:
+# En Windows:
 # .venv\Scripts\activate
 
-# Verify you're using the virtual environment
-which python  # Should show path inside .venv
+# Verificar que estás usando el entorno virtual
+which python  # Debe mostrar una ruta dentro de .venv
 ```
 
-### 3. Install Dependencies
+### 3. Instalar Dependencias
 
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The main dependencies are:
-- **fastmcp**: MCP server framework
-- **PyGithub**: GitHub API client library
-- **python-dotenv**: Environment variable management
-- **requests**: HTTP library (for API calls)
+Las dependencias principales son:
+- **fastmcp**: Framework del servidor MCP
+- **PyGithub**: Librería cliente de la API de GitHub
+- **python-dotenv**: Gestión de variables de entorno
+- **requests**: Librería HTTP (para llamadas a la API)
 
-### 4. Configure Environment Variables
+### 4. Configurar Variables de Entorno
 
 ```bash
-# Copy the example file
+# Copiar el archivo de ejemplo
 cp .env.example .env
 
-# Edit .env with your actual token
+# Editar .env con tu token real
 # macOS/Linux:
 nano .env
 
@@ -146,30 +146,30 @@ nano .env
 notepad .env
 ```
 
-**Required environment variables**:
+**Variables de entorno requeridas**:
 
-| Variable | Description | Example |
+| Variable | Descripción | Ejemplo |
 |----------|-------------|---------|
-| `GITHUB_TOKEN` | GitHub Personal Access Token | `ghp_xxxxxxxxxxxxxxxxxxxx` |
-| `LOG_LEVEL` | Logging verbosity (optional) | `info`, `debug`, `warning` |
-| `MCP_PORT` | Port for MCP server (optional) | `8080` |
+| `GITHUB_TOKEN` | Token de Acceso Personal de GitHub | `ghp_xxxxxxxxxxxxxxxxxxxx` |
+| `LOG_LEVEL` | Nivel de verbosidad (opcional) | `info`, `debug`, `warning` |
+| `MCP_PORT` | Puerto del servidor MCP (opcional) | `8080` |
 
-**Example `.env` file**:
+**Archivo `.env` de ejemplo**:
 
 ```env
-# GitHub API authentication
+# Autenticación de la API de GitHub
 GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-# MCP Server configuration
+# Configuración del Servidor MCP
 MCP_SERVER_NAME=github-manager
 LOG_LEVEL=info
 MCP_PORT=8080
 ```
 
-### 5. Verify Installation
+### 5. Verificar la Instalación
 
 ```bash
-# Test the connection
+# Probar la conexión
 python3 -c "
 import os
 from dotenv import load_dotenv
@@ -180,20 +180,20 @@ token = os.getenv('GITHUB_TOKEN')
 if token:
     gh = Github(token)
     user = gh.get_user()
-    print(f'✅ Connected as: {user.login}')
-    print(f'📊 Repositories: {user.get_repos().totalCount}')
+    print(f'✅ Conectado como: {user.login}')
+    print(f'📊 Repositorios: {user.get_repos().totalCount}')
 else:
-    print('❌ GITHUB_TOKEN not found in .env')
+    print('❌ GITHUB_TOKEN no encontrado en .env')
 "
 ```
 
-### 6. Start the MCP Server
+### 6. Iniciar el Servidor MCP
 
 ```bash
-# Run the server
+# Ejecutar el servidor
 python src/main.py
 
-# You should see output like:
+# Deberías ver una salida como:
 # 2025-02-08 14:30:45 - INFO - FastMCP Server starting...
 # 2025-02-08 14:30:45 - INFO - Connected as: AlexAlonsoMontero
 # 2025-02-08 14:30:46 - INFO - Server ready on stdio
@@ -201,433 +201,433 @@ python src/main.py
 
 ---
 
-## Architecture Overview
+## Descripción de la Arquitectura
 
-### Project Structure
+### Estructura del Proyecto
 
 ```
 mcp-py-github/
 ├── src/
-│   └── main.py                 # Main MCP server (879 lines)
-│       ├── Imports & Setup     # FastMCP, PyGithub, utilities
-│       ├── Helper Functions    # Validation, formatting
-│       ├── Query Tools         # list_*, search_*, get_*
-│       ├── Issue Tools         # create_*, update_*, close_*
-│       ├── Label Tools         # create_*, update_*, delete_*
-│       ├── Milestone Tools     # create_*, update_*, delete_*
-│       ├── Branch Tools        # create_*, rename_*, delete_*
-│       └── PR Tools            # list_*, create_*, get_*, update_*
-├── .env.example                # Environment variable template
-├── .env                        # Actual config (git-ignored)
-├── .gitignore                  # Excludes .env, __pycache__, etc.
-├── requirements.txt            # Python dependencies (87 packages)
-├── sonar-project.properties    # SonarQube configuration
-└── README.md                   # This file
+│   └── main.py                 # Servidor MCP principal (879 líneas)
+│       ├── Importaciones       # FastMCP, PyGithub, utilidades
+│       ├── Funciones Auxiliares# Validación, formato
+│       ├── Herramientas Query  # list_*, search_*, get_*
+│       ├── Herramientas Issues # create_*, update_*, close_*
+│       ├── Herramientas Labels # create_*, update_*, delete_*
+│       ├── Herramientas Milestones # create_*, update_*, delete_*
+│       ├── Herramientas Ramas  # create_*, rename_*, delete_*
+│       └── Herramientas PRs    # list_*, create_*, get_*, update_*
+├── .env.example                # Plantilla de variables de entorno
+├── .env                        # Config real (git-ignorado)
+├── .gitignore                  # Excluye .env, __pycache__, etc.
+├── requirements.txt            # Dependencias de Python (87 paquetes)
+├── sonar-project.properties    # Configuración de SonarQube
+└── README.md                   # Este archivo
 
-Key directories (git-ignored):
-├── .venv/                      # Virtual environment
-├── __pycache__/               # Python cache
-└── .scannerwork/              # SonarQube cache
+Directorios ignorados por git:
+├── .venv/                      # Entorno virtual
+├── __pycache__/               # Caché de Python
+└── .scannerwork/              # Caché de SonarQube
 ```
 
-### How It Works
+### Cómo Funciona
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│         MCP Client                                  │
+│         Cliente MCP                                 │
 │  (Claude, OpenCode, Copilot, Custom)               │
 └────────────────┬────────────────────────────────────┘
                  │
-                 │ MCP Protocol (stdio)
+                 │ Protocolo MCP (stdio)
                  │
 ┌────────────────▼────────────────────────────────────┐
-│    FastMCP Server (src/main.py)                     │
+│    Servidor FastMCP (src/main.py)                   │
 │                                                     │
 │  ┌─────────────────────────────────────────────┐   │
-│  │ @mcp.tool() decorated functions (28 total)  │   │
+│  │ Funciones decoradas @mcp.tool() (28 total)  │   │
 │  │                                              │   │
-│  │ Categories:                                  │   │
-│  │ • Queries (8): list, search, get            │   │
+│  │ Categorías:                                  │   │
+│  │ • Consultas (8): list, search, get          │   │
 │  │ • Issues (5): create, update, assign, close │   │
-│  │ • Labels (4): list, create, update, delete  │   │
+│  │ • Etiquetas (4): list, create, update, del  │   │
 │  │ • Milestones (3): create, update, delete    │   │
-│  │ • Branches (4): list, create, rename, delete│   │
+│  │ • Ramas (4): list, create, rename, delete   │   │
 │  │ • Pull Requests (4): list, create, get, ... │   │
 │  │                                              │   │
-│  │ Helper Functions (6):                        │   │
+│  │ Funciones Auxiliares (6):                    │   │
 │  │ • _validate_hex_color()                      │   │
 │  │ • _validate_iso_date()                       │   │
-│  │ • _format_*() (for output formatting)        │   │
+│  │ • _format_*() (para formato de salida)       │   │
 │  └─────────────────────────────────────────────┘   │
 └────────────────┬────────────────────────────────────┘
                  │
-                 │ PyGithub Library
-                 │ (Calls GitHub REST API v3)
+                 │ Librería PyGithub
+                 │ (Llama a la API REST de GitHub v3)
                  │
 ┌────────────────▼────────────────────────────────────┐
-│          GitHub API                                 │
+│          API de GitHub                              │
 │    (https://api.github.com)                        │
 │                                                     │
-│  ├── Repositories                                  │
-│  ├── Issues & Comments                             │
-│  ├── Labels & Milestones                           │
-│  ├── Branches & References                         │
+│  ├── Repositorios                                  │
+│  ├── Issues y Comentarios                          │
+│  ├── Etiquetas y Milestones                        │
+│  ├── Ramas y Referencias                           │
 │  └── Pull Requests                                 │
 └─────────────────────────────────────────────────────┘
 ```
 
-### Authentication Flow
+### Flujo de Autenticación
 
 ```
-1. Load GITHUB_TOKEN from .env
+1. Cargar GITHUB_TOKEN desde .env
    ↓
-2. Initialize Github(GITHUB_TOKEN) via PyGithub
+2. Inicializar Github(GITHUB_TOKEN) vía PyGithub
    ↓
-3. Verify token by calling get_user().login
+3. Verificar token llamando a get_user().login
    ↓
-4. Store gh_user globally for repo name resolution
+4. Almacenar gh_user globalmente para resolver nombres de repo
    ↓
-5. Each MCP tool call uses authenticated gh object
+5. Cada llamada a herramienta MCP usa el objeto gh autenticado
 ```
 
-### Data Validation Pipeline
+### Pipeline de Validación de Datos
 
 ```
-Input (from MCP client)
+Entrada (del cliente MCP)
     ↓
-Type Validation (Python type hints)
+Validación de Tipo (type hints de Python)
     ↓
-Custom Validation (if applicable)
+Validación Personalizada (si aplica)
     │
-    ├─→ Hex color? → regex: ^[a-fA-F0-9]{6}$
-    ├─→ ISO date? → datetime.fromisoformat()
-    ├─→ Branch? → Check against protected list
-    └─→ Repository? → Try to fetch via API
+    ├─→ ¿Color hexadecimal? → regex: ^[a-fA-F0-9]{6}$
+    ├─→ ¿Fecha ISO? → datetime.fromisoformat()
+    ├─→ ¿Rama? → Verificar contra lista de protegidas
+    └─→ ¿Repositorio? → Intentar obtener vía API
     ↓
-API Call (PyGithub)
+Llamada a API (PyGithub)
     ↓
-Error Handling
+Manejo de Errores
     │
-    ├─→ 403: Permission denied
-    ├─→ 404: Not found
-    ├─→ 422: Unprocessable entity (e.g., duplicate)
-    └─→ Other: Generic error message
+    ├─→ 403: Permiso denegado
+    ├─→ 404: No encontrado
+    ├─→ 422: Entidad no procesable (ej: duplicado)
+    └─→ Otro: Mensaje de error genérico
     ↓
-Formatted Output (returned to client)
+Salida Formateada (devuelta al cliente)
 ```
 
 ---
 
-## Available Tools
+## Herramientas Disponibles
 
-### Query Tools (Read-Only)
+### Herramientas de Consulta (Solo Lectura)
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `list_my_repositories` | Lists all accessible repositories | None |
-| `get_issues` | Lists issues by state | `repo_name`, `state` (open/closed) |
-| `search_issue` | Searches issues by title/body | `repo_name`, `query` |
-| `list_milestones` | Lists milestones | `repo_name`, `state` |
-| `list_branches` | Lists all branches | `repo_name` |
-| `list_labels` | Lists all labels | `repo_name` |
-| `list_pull_requests` | Lists pull requests | `repo_name`, `state` |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `list_my_repositories` | Lista todos los repositorios accesibles | Ninguno |
+| `get_issues` | Lista issues por estado | `repo_name`, `state` (open/closed) |
+| `search_issue` | Busca issues por título/descripción | `repo_name`, `query` |
+| `list_milestones` | Lista milestones | `repo_name`, `state` |
+| `list_branches` | Lista todas las ramas | `repo_name` |
+| `list_labels` | Lista todas las etiquetas | `repo_name` |
+| `list_pull_requests` | Lista pull requests | `repo_name`, `state` |
 
-### Issue Management Tools
+### Herramientas de Gestión de Issues
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `create_issue` | Creates a new issue | `repo_name`, `title`, `body` (opt), `milestone_number` (opt) |
-| `create_issue_with_labels` | Creates issue with labels | `repo_name`, `title`, `labels` (CSV), `body` (opt) |
-| `update_issue` | Updates issue fields | `repo_name`, `issue_number`, `title` (opt), `body` (opt), `state` (opt), `labels` (opt) |
-| `assign_issue` | Assigns issue to user(s) | `repo_name`, `issue_number`, `assignees` (CSV) |
-| `close_issue` | Closes an issue | `repo_name`, `issue_number` |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `create_issue` | Crea una nueva issue | `repo_name`, `title`, `body` (opt), `milestone_number` (opt) |
+| `create_issue_with_labels` | Crea issue con etiquetas | `repo_name`, `title`, `labels` (CSV), `body` (opt) |
+| `update_issue` | Actualiza campos de issue | `repo_name`, `issue_number`, `title` (opt), `body` (opt), `state` (opt), `labels` (opt) |
+| `assign_issue` | Asigna issue a usuario(s) | `repo_name`, `issue_number`, `assignees` (CSV) |
+| `close_issue` | Cierra una issue | `repo_name`, `issue_number` |
 
-### Label Management Tools
+### Herramientas de Gestión de Etiquetas
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `list_labels` | Lists all labels | `repo_name` |
-| `create_label` | Creates a new label | `repo_name`, `name`, `color` (hex), `description` (opt) |
-| `update_label` | Updates label | `repo_name`, `current_name`, `new_name` (opt), `color` (opt), `description` (opt) |
-| `delete_label` | Deletes a label | `repo_name`, `name` |
-| `search_issues_by_label` | Finds issues with specific labels | `repo_name`, `labels` (CSV), `state` |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `list_labels` | Lista todas las etiquetas | `repo_name` |
+| `create_label` | Crea una nueva etiqueta | `repo_name`, `name`, `color` (hex), `description` (opt) |
+| `update_label` | Actualiza etiqueta | `repo_name`, `current_name`, `new_name` (opt), `color` (opt), `description` (opt) |
+| `delete_label` | Elimina una etiqueta | `repo_name`, `name` |
+| `search_issues_by_label` | Encuentra issues con etiquetas | `repo_name`, `labels` (CSV), `state` |
 
-### Milestone Management Tools
+### Herramientas de Gestión de Milestones
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `create_milestone` | Creates a milestone | `repo_name`, `title`, `description` (opt), `due_on` (ISO8601), `state` |
-| `update_milestone` | Updates milestone | `repo_name`, `milestone_number`, `title` (opt), `description` (opt), `due_on` (opt), `state` (opt) |
-| `delete_milestone` | Deletes a milestone | `repo_name`, `milestone_number` |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `create_milestone` | Crea un milestone | `repo_name`, `title`, `description` (opt), `due_on` (ISO8601), `state` |
+| `update_milestone` | Actualiza milestone | `repo_name`, `milestone_number`, `title` (opt), `description` (opt), `due_on` (opt), `state` (opt) |
+| `delete_milestone` | Elimina un milestone | `repo_name`, `milestone_number` |
 
-### Branch Management Tools
+### Herramientas de Gestión de Ramas
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `list_branches` | Lists all branches | `repo_name` |
-| `create_branch` | Creates a new branch | `repo_name`, `branch_name`, `base_branch` (default: main) |
-| `create_test_branch` | Creates test branch (for testing) | `repo_name`, `branch_name`, `base_branch` |
-| `rename_branch` | Renames a branch | `repo_name`, `old_name`, `new_name` |
-| `delete_branch` | Deletes a branch (protected branches blocked) | `repo_name`, `branch_name` |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `list_branches` | Lista todas las ramas | `repo_name` |
+| `create_branch` | Crea una nueva rama | `repo_name`, `branch_name`, `base_branch` (default: main) |
+| `create_test_branch` | Crea rama de prueba | `repo_name`, `branch_name`, `base_branch` |
+| `rename_branch` | Renombra una rama | `repo_name`, `old_name`, `new_name` |
+| `delete_branch` | Elimina una rama (ramas protegidas bloqueadas) | `repo_name`, `branch_name` |
 
-### Pull Request Tools
+### Herramientas de Pull Requests
 
-| Tool | Description | Parameters |
-|------|-------------|-----------|
-| `list_pull_requests` | Lists all PRs | `repo_name`, `state` |
-| `create_pull_request` | Creates a new PR | `repo_name`, `title`, `head` (source branch), `base` (target branch), `body` (opt) |
-| `get_pull_request` | Gets PR details | `repo_name`, `pr_number` |
-| `update_pull_request` | Updates PR | `repo_name`, `pr_number`, `title` (opt), `body` (opt), `state` (opt) |
+| Herramienta | Descripción | Parámetros |
+|----------|-------------|-----------|
+| `list_pull_requests` | Lista todos los PRs | `repo_name`, `state` |
+| `create_pull_request` | Crea un nuevo PR | `repo_name`, `title`, `head` (rama origen), `base` (rama destino), `body` (opt) |
+| `get_pull_request` | Obtiene detalles del PR | `repo_name`, `pr_number` |
+| `update_pull_request` | Actualiza PR | `repo_name`, `pr_number`, `title` (opt), `body` (opt), `state` (opt) |
 
 ---
 
-## Configuration
+## Configuración
 
-### Environment Variables
+### Variables de Entorno
 
-#### Required
+#### Requeridas
 
 ```env
 GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-This must be a valid GitHub Personal Access Token with `repo` scope.
+Debe ser un Token de Acceso Personal válido de GitHub con permisos `repo`.
 
-#### Optional
+#### Opcionales
 
 ```env
-# Logging level (default: info)
+# Nivel de logging (default: info)
 LOG_LEVEL=debug
 
-# Server name (for identification)
+# Nombre del servidor (para identificación)
 MCP_SERVER_NAME=github-manager
 
-# Port for server (if applicable)
+# Puerto del servidor (si aplica)
 MCP_PORT=8080
 ```
 
-### Token Scopes Required
+### Permisos del Token Requeridos
 
-The GitHub token must have these minimum scopes:
+El token de GitHub debe tener estos permisos mínimos:
 
-- `repo` - Full control of private repositories
-  - Includes read/write for issues, PRs, branches, labels, milestones
-  - Includes commit access if needed for advanced workflows
+- `repo` - Control total de repositorios privados
+  - Incluye lectura/escritura para issues, PRs, ramas, etiquetas, milestones
+  - Incluye acceso a commits si se necesitan flujos avanzados
 
-### Protected Branches
+### Ramas Protegidas
 
-By default, these branches cannot be deleted (security protection):
+Por defecto, estas ramas no pueden ser eliminadas (protección de seguridad):
 
 ```python
 protected_branches = ['main', 'master', 'develop', 'dev', 'staging', 'production']
 ```
 
-To modify, edit `/src/main.py` line 238.
+Para modificar, edita `/src/main.py` línea 238.
 
-### Repository Name Resolution
+### Resolución de Nombres de Repositorio
 
-You can reference repositories in two ways:
+Puedes referenciar repositorios de dos formas:
 
 ```
-# Full name (always works)
+# Nombre completo (siempre funciona)
 owner/repo-name
 
-# Short name (auto-prepends your username if GITHUB_TOKEN is configured)
-repo-name  # Becomes: AlexAlonsoMontero/repo-name
+# Nombre corto (auto-antepone tu usuario si GITHUB_TOKEN está configurado)
+repo-name  # Se convierte a: AlexAlonsoMontero/repo-name
 ```
 
 ---
 
-## Usage Examples
+## Ejemplos de Uso
 
-### Example 1: List All Your Repositories
+### Ejemplo 1: Listar Todos tus Repositorios
 
 ```bash
-# Using the MCP tool
+# Usando la herramienta MCP
 call_tool("list_my_repositories")
 
-# Returns:
+# Devuelve:
 # AlexAlonsoMontero/mcp-py-github
 # AlexAlonsoMontero/-Práctica-Redux-ty-RTK-Query-Básico
-# AlexAlonsoMontero/another-project
+# AlexAlonsoMontero/otro-proyecto
 ```
 
-### Example 2: Create an Issue with Labels
+### Ejemplo 2: Crear una Issue con Etiquetas
 
 ```bash
 call_tool("create_issue_with_labels",
     repo_name="mcp-py-github",
-    title="Add support for webhooks",
+    title="Añadir soporte para webhooks",
     labels="enhancement,documentation",
-    body="## Description\nWe should add GitHub webhook support for real-time updates.\n\n## Acceptance Criteria\n- [ ] Implement webhook endpoint\n- [ ] Add tests"
+    body="## Descripción\nDeberíamos añadir soporte para webhooks de GitHub para actualizaciones en tiempo real.\n\n## Criterios de Aceptación\n- [ ] Implementar endpoint de webhook\n- [ ] Añadir tests"
 )
 
-# Returns:
+# Devuelve:
 # ✅ Issue creada con éxito: #42 - https://github.com/.../issues/42
 # con etiquetas: enhancement, documentation
 ```
 
-### Example 3: Create and Manage Labels
+### Ejemplo 3: Crear y Gestionar Etiquetas
 
 ```bash
-# Create a new label
+# Crear una nueva etiqueta
 call_tool("create_label",
     repo_name="mcp-py-github",
-    name="priority-high",
-    color="FF0000",  # Red (no # symbol)
-    description="Issues that need immediate attention"
+    name="prioridad-alta",
+    color="FF0000",  # Rojo (sin símbolo #)
+    description="Issues que necesitan atención inmediata"
 )
 
-# Update the label
+# Actualizar la etiqueta
 call_tool("update_label",
     repo_name="mcp-py-github",
-    current_name="priority-high",
-    color="FF6600"  # Change to orange
+    current_name="prioridad-alta",
+    color="FF6600"  # Cambiar a naranja
 )
 
-# List all labels
+# Listar todas las etiquetas
 call_tool("list_labels", repo_name="mcp-py-github")
 ```
 
-### Example 4: Create a Milestone
+### Ejemplo 4: Crear un Milestone
 
 ```bash
 call_tool("create_milestone",
     repo_name="mcp-py-github",
-    title="v2.0 - MCP Integration",
-    description="Complete integration with Claude Desktop and OpenCode",
+    title="v2.0 - Integración MCP",
+    description="Integración completa con Claude Desktop y OpenCode",
     due_on="2025-06-30",
     state="open"
 )
 
-# Returns:
-# ✅ Milestone 'v2.0 - MCP Integration' creado exitosamente.
+# Devuelve:
+# ✅ Milestone 'v2.0 - Integración MCP' creado exitosamente.
 # ID del milestone: 3
 ```
 
-### Example 5: Create and Delete a Branch
+### Ejemplo 5: Crear y Eliminar una Rama
 
 ```bash
-# Create a feature branch
+# Crear una rama de feature
 call_tool("create_branch",
     repo_name="mcp-py-github",
     branch_name="feature/webhooks",
     base_branch="main"
 )
 
-# Later... delete it (safe deletion - protected branches blocked)
+# Después... eliminarla (eliminación segura - ramas protegidas bloqueadas)
 call_tool("delete_branch",
     repo_name="mcp-py-github",
     branch_name="feature/webhooks"
 )
 
-# ❌ Trying to delete protected branch returns:
+# ❌ Intentar eliminar rama protegida devuelve:
 # Error: No se puede borrar la rama 'main'. Es una rama protegida.
 ```
 
-### Example 6: Search and Update Issues
+### Ejemplo 6: Buscar y Actualizar Issues
 
 ```bash
-# Search for issues
+# Buscar issues
 call_tool("search_issue",
     repo_name="mcp-py-github",
     query="webhook"
 )
 
-# Update specific issue
+# Actualizar issue específica
 call_tool("update_issue",
     repo_name="mcp-py-github",
     issue_number=42,
-    title="[In Progress] Add webhook support",
+    title="[En Progreso] Añadir soporte para webhooks",
     state="open",
     labels=["enhancement", "in-progress"]
 )
 ```
 
-### Example 7: Assign Issues to Users
+### Ejemplo 7: Asignar Issues a Usuarios
 
 ```bash
 call_tool("assign_issue",
     repo_name="mcp-py-github",
     issue_number=42,
-    assignees="AlexAlonsoMontero,other-developer"
+    assignees="AlexAlonsoMontero,otro-desarrollador"
 )
 
-# Returns:
-# ✅ Issue #42 asignada exitosamente a: AlexAlonsoMontero, other-developer
+# Devuelve:
+# ✅ Issue #42 asignada exitosamente a: AlexAlonsoMontero, otro-desarrollador
 ```
 
-### Example 8: Create a Pull Request
+### Ejemplo 8: Crear un Pull Request
 
 ```bash
 call_tool("create_pull_request",
     repo_name="mcp-py-github",
-    title="feat: Add webhook support",
+    title="feat: Añadir soporte para webhooks",
     head="feature/webhooks",
     base="main",
-    body="## Changes\n- Add webhook endpoint\n- Implement event dispatching\n\nFixes #42"
+    body="## Cambios\n- Añadir endpoint de webhook\n- Implementar dispatcher de eventos\n\nFix #42"
 )
 
-# Returns:
+# Devuelve:
 # ✅ PR creado: https://github.com/.../pull/43
 ```
 
-### Example 9: Search Issues by Label
+### Ejemplo 9: Buscar Issues por Etiqueta
 
 ```bash
 call_tool("search_issues_by_label",
     repo_name="mcp-py-github",
-    labels="bug,priority-high",  # AND logic (both labels)
+    labels="bug,prioridad-alta",  # Lógica AND (ambas etiquetas)
     state="open"
 )
 
-# Returns issues with BOTH labels
+# Devuelve issues con AMBAS etiquetas
 ```
 
-### Example 10: Close Multiple Issues
+### Ejemplo 10: Cerrar Issues
 
 ```bash
-# Close a specific issue
+# Cerrar una issue específica
 call_tool("close_issue",
     repo_name="mcp-py-github",
     issue_number=42
 )
 
-# Returns:
+# Devuelve:
 # ✅ Issue #42 cerrada exitosamente en mcp-py-github.
 ```
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### Common Issues and Solutions
+### Problemas Comunes y Soluciones
 
-#### Error: `GITHUB_TOKEN not found in .env`
+#### Error: `GITHUB_TOKEN no encontrado en .env`
 
-**Symptom**: Tool calls fail with authentication error
+**Síntoma**: Las llamadas a herramientas fallan con error de autenticación
 
-**Solution**:
+**Solución**:
 ```bash
-# 1. Verify .env exists
+# 1. Verificar que .env existe
 ls -la .env
 
-# 2. Verify token is set
+# 2. Verificar que el token está configurado
 cat .env | grep GITHUB_TOKEN
 
-# 3. Generate new token if needed
-# Visit: https://github.com/settings/tokens
-# Create new "Personal access token (classic)"
-# Copy and paste into .env
+# 3. Generar nuevo token si es necesario
+# Visita: https://github.com/settings/tokens
+# Crea nuevo "Personal access token (classic)"
+# Copia y pega en .env
 ```
 
-#### Error: `Connection refused` or `GithubException: 401`
+#### Error: `Conexión rechazada` o `GithubException: 401`
 
-**Symptom**: Cannot connect to GitHub API
+**Síntoma**: No puede conectarse a la API de GitHub
 
-**Solutions**:
+**Soluciones**:
 ```bash
-# 1. Check token validity (expired tokens are common)
+# 1. Verificar validez del token (los tokens expirados son comunes)
 python3 -c "
 from github import Github
 import os
@@ -636,241 +636,206 @@ from dotenv import load_dotenv
 load_dotenv()
 gh = Github(os.getenv('GITHUB_TOKEN'))
 try:
-    print(f'User: {gh.get_user().login}')
+    print(f'Usuario: {gh.get_user().login}')
 except Exception as e:
     print(f'Error: {e}')
 "
 
-# 2. Verify token has correct scopes
-# Go to: https://github.com/settings/tokens
-# Token must have 'repo' scope
+# 2. Verificar que el token tiene los permisos correctos
+# Ve a: https://github.com/settings/tokens
+# El token debe tener el permiso 'repo'
 
-# 3. Check for IP restrictions or 2FA
-# If using 2FA, you may need to use a Personal Access Token instead
+# 3. Verificar restricciones de IP o 2FA
+# Si usas 2FA, puede que necesites usar un Token de Acceso Personal
 ```
 
 #### Error: `Error: La rama 'main' no existe.`
 
-**Symptom**: Branch not found when creating/deleting
+**Síntoma**: Rama no encontrada al crear/eliminar
 
-**Solution**:
+**Solución**:
 ```bash
-# 1. Check what branches exist
-call_tool("list_branches", repo_name="your-repo")
+# 1. Verificar qué ramas existen
+call_tool("list_branches", repo_name="tu-repo")
 
-# 2. Use the correct default branch name
-# (may be 'main', 'master', or something else)
+# 2. Usar el nombre de rama por defecto correcto
+# (puede ser 'main', 'master', u otro)
 call_tool("create_branch",
-    repo_name="your-repo",
+    repo_name="tu-repo",
     branch_name="feature/xyz",
-    base_branch="master"  # Use correct base
+    base_branch="master"  # Usa la base correcta
 )
 ```
 
 #### Error: `Error: La etiqueta 'bug' ya existe.`
 
-**Symptom**: Cannot create duplicate label
+**Síntoma**: No puede crear etiqueta duplicada
 
-**Solutions**:
+**Soluciones**:
 ```bash
-# 1. Update instead of creating
+# 1. Actualizar en lugar de crear
 call_tool("update_label",
-    repo_name="your-repo",
+    repo_name="tu-repo",
     current_name="bug",
-    color="FF0000"  # Change color if desired
+    color="FF0000"  # Cambiar color si lo deseas
 )
 
-# 2. Or list existing labels first
-call_tool("list_labels", repo_name="your-repo")
+# 2. O listar etiquetas existentes primero
+call_tool("list_labels", repo_name="tu-repo")
 ```
 
 #### Error: `Error de permisos: No tienes permisos para...`
 
-**Symptom**: 403 Forbidden error
+**Síntoma**: Error 403 Forbidden
 
-**Solutions**:
-1. **Verify token scope**: Token must have `repo` scope
-2. **Check repository access**: Ensure your user has write access to the repository
-3. **Regenerate token** if permissions were recently changed:
+**Soluciones**:
+1. **Verificar permiso del token**: El token debe tener permiso `repo`
+2. **Verificar acceso al repositorio**: Asegúrate de que tu usuario tiene acceso de escritura
+3. **Regenerar token** si los permisos cambiaron recientemente:
    ```bash
-   # Go to: https://github.com/settings/tokens
-   # Click the token
-   # Click "Regenerate token"
-   # Update .env
+   # Ve a: https://github.com/settings/tokens
+   # Haz clic en el token
+   # Haz clic en "Regenerate token"
+   # Actualiza .env
    ```
 
-#### Error: `PR creado: None` (PR creation failed)
+#### Error: `Color no es un hexadecimal válido`
 
-**Symptom**: Pull request creation returns None
+**Síntoma**: No puede crear/actualizar etiqueta con color
 
-**Cause**: GitHub requires at least one commit difference between branches
-
-**Solution**:
+**Solución**:
 ```bash
-# 1. Push some changes to the head branch first
-git checkout feature/xyz
-echo "# Changes" >> file.txt
-git add file.txt
-git commit -m "Add changes"
-git push origin feature/xyz
+# El color debe ser 6 dígitos hexadecimales SIN símbolo #
+✅ Correcto:   FF0000  (rojo)
+✅ Correcto:   00FF00  (verde)
+✅ Correcto:   0000FF  (azul)
+✅ Correcto:   aabbcc  (minúsculas también funciona)
 
-# 2. Now create the PR
-call_tool("create_pull_request", ...)
+❌ Incorrecto: #FF0000  (no incluyas #)
+❌ Incorrecto: FF00    (muy corto)
+❌ Incorrecto: GGGGGG  (G no es hexadecimal)
+
+# Colores comunes:
+Rojo:    FF0000
+Verde:   00FF00
+Azul:    0000FF
+Amarillo:FFFF00
+Naranja: FF8000
+Púrpura: 8000FF
+Negro:   000000
+Blanco:  FFFFFF
+Gris:    808080
 ```
 
-#### Error: `ModuleNotFoundError: No module named 'fastmcp'`
+#### Error: `Fecha no es ISO8601 válida`
 
-**Symptom**: Import error when running server
+**Síntoma**: No puede establecer campos de fecha
 
-**Solution**:
+**Solución**:
 ```bash
-# 1. Ensure virtual environment is active
-source .venv/bin/activate
+# Las fechas deben estar en formato ISO8601: YYYY-MM-DD
+✅ Correcto:   2025-06-30
+✅ Correcto:   2025-12-31
+✅ Correcto:   2026-01-15
 
-# 2. Reinstall dependencies
-pip install --upgrade -r requirements.txt
+❌ Incorrecto: 30/06/2025  (DD/MM/YYYY)
+❌ Incorrecto: 06-30-2025  (MM-DD-YYYY)
+❌ Incorrecto: 2025/06/30  (YYYY/MM/DD con barras)
 
-# 3. Verify installation
-python3 -c "import fastmcp; print(fastmcp.__version__)"
-```
-
-#### Color Validation Error: `not a hexadecimal valid`
-
-**Symptom**: Cannot create/update label with color
-
-**Solution**:
-```bash
-# Color must be 6 hex digits WITHOUT # symbol
-✅ Correct:   FF0000  (red)
-✅ Correct:   00FF00  (green)
-✅ Correct:   0000FF  (blue)
-✅ Correct:   aabbcc  (lowercase also works)
-
-❌ Wrong:     #FF0000  (don't include #)
-❌ Wrong:     FF00    (too short)
-❌ Wrong:     GGGGGG  (G is not hex)
-
-# Common colors reference:
-Red:     FF0000
-Green:   00FF00
-Blue:    0000FF
-Yellow:  FFFF00
-Orange:  FF8000
-Purple:  8000FF
-Black:   000000
-White:   FFFFFF
-Gray:    808080
-```
-
-#### Date Format Error: `not a valid ISO8601 date`
-
-**Symptom**: Cannot set due_on or other date fields
-
-**Solution**:
-```bash
-# Dates must be ISO8601 format: YYYY-MM-DD
-✅ Correct:   2025-06-30
-✅ Correct:   2025-12-31
-✅ Correct:   2026-01-15
-
-❌ Wrong:     30/06/2025  (DD/MM/YYYY)
-❌ Wrong:     06-30-2025  (MM-DD-YYYY)
-❌ Wrong:     2025/06/30  (YYYY/MM/DD with slashes)
-
-# To get today's date in correct format:
+# Para obtener la fecha de hoy en formato correcto:
 python3 -c "from datetime import datetime; print(datetime.now().strftime('%Y-%m-%d'))"
 ```
 
 ---
 
-## Development
+## Desarrollo
 
-### Project Statistics
+### Estadísticas del Proyecto
 
-- **Total Lines**: 879 (src/main.py)
-- **Tools**: 28 decorated MCP functions
-- **Helper Functions**: 6 validation/formatting functions
-- **Dependencies**: 87 packages (with pinned versions)
-- **Python Version**: 3.8+ compatibility
+- **Líneas Totales**: 879 (src/main.py)
+- **Herramientas**: 28 funciones decoradas con MCP
+- **Funciones Auxiliares**: 6 funciones de validación/formato
+- **Dependencias**: 87 paquetes (con versiones fijadas)
+- **Versión de Python**: Compatibilidad con 3.8+
 
-### Testing & Validation
+### Pruebas y Validación
 
-This project has been thoroughly tested:
-- **37 CRUD operations executed** in real repositories
-- **99% success rate** verified
-- **99% cleanup** - all test artifacts removed
+Este proyecto ha sido exhaustivamente probado:
+- **37 operaciones CRUD ejecutadas** en repositorios reales
+- **Tasa de éxito del 99%** verificada
+- **99% de limpieza** - todos los artefactos de prueba eliminados
 
-Test repository used: `AlexAlonsoMontero/-Práctica-Redux-ty-RTK-Query-Básico`
+Repositorio de prueba usado: `AlexAlonsoMontero/-Práctica-Redux-ty-RTK-Query-Básico`
 
 ---
 
-## Contributing
+## Contribuir
 
-Contributions are welcome! Areas for enhancement:
+¡Las contribuciones son bienvenidas! Áreas para mejora:
 
-- [ ] Unit tests for each tool
-- [ ] Integration tests with real GitHub API
-- [ ] Batch operations support
-- [ ] Webhook event streaming
-- [ ] Caching layer for frequently accessed data
-- [ ] CLI interface for direct tool invocation
-- [ ] Web dashboard for management UI
-- [ ] GitHub Apps integration (instead of PAT)
+- [ ] Tests unitarios para cada herramienta
+- [ ] Tests de integración con la API real de GitHub
+- [ ] Soporte para operaciones en lote
+- [ ] Streaming de eventos de webhook
+- [ ] Capa de caché para datos accedidos frecuentemente
+- [ ] Interfaz CLI para invocación directa de herramientas
+- [ ] Dashboard web para gestión visual
+- [ ] Integración con GitHub Apps (en lugar de PAT)
 
-### Development Workflow
+### Flujo de Desarrollo
 
 ```bash
-# 1. Create feature branch
-git checkout -b feature/your-feature
+# 1. Crear rama de feature
+git checkout -b feature/tu-feature
 
-# 2. Make changes
-# 3. Test thoroughly
+# 2. Hacer cambios
+# 3. Probar exhaustivamente
 python3 -c "from src.main import *; ..."
 
-# 4. Commit with descriptive message
-git commit -m "feat: add your feature"
+# 4. Hacer commit con mensaje descriptivo
+git commit -m "feat: añadir tu feature"
 
-# 5. Push and create PR
-git push origin feature/your-feature
+# 5. Push y crear PR
+git push origin feature/tu-feature
 ```
 
 ---
 
-## License
+## Licencia
 
-MIT License - See LICENSE file for details
+Licencia MIT - Ver archivo LICENSE para detalles
 
 ---
 
-## Support
+## Soporte
 
-### Resources
+### Recursos
 
-- **GitHub Issues**: Report bugs and suggest features
-- **Documentation**: Check README.md and docstrings
+- **GitHub Issues**: Reporta bugs y sugiere features
+- **Documentación**: Revisa README.md y docstrings
 
 ### Feedback
 
-Found a bug or have a suggestion? Open an issue:
+¿Encontraste un bug o tienes una sugerencia? Abre un issue:
 - https://github.com/AlexAlonsoMontero/mcp-py-github/issues
 
 ---
 
-## Version History
+## Historial de Versiones
 
 ### v1.0.0 (2025-02-08)
 
-**Initial Release**
+**Lanzamiento Inicial**
 
-- 28 GitHub management tools
-- Complete CRUD operations for: Issues, Labels, Milestones, Branches, PRs
-- Full validation and error handling
-- MCP server integration ready
-- Comprehensive documentation
-- 99% test coverage on manual testing
+- 28 herramientas de gestión de GitHub
+- Operaciones CRUD completas para: Issues, Etiquetas, Milestones, Ramas, PRs
+- Validación completa y manejo de errores
+- Servidor MCP listo para integración
+- Documentación integral
+- Cobertura de pruebas manual del 99%
 
 ---
 
-**Built with ❤️ by Alex Alonso Montero**
+**Construido con ❤️ por Alex Alonso Montero**
 
-Last updated: 2025-02-08
+Última actualización: 2025-02-08
