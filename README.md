@@ -34,6 +34,9 @@ Este servidor expone las siguientes herramientas para el modelo:
 | `search_issue`         | Realiza una búsqueda avanzada de issues por texto en título o descripción, devolviendo detalles completos. |
 | `list_milestones`      | Lista los hitos (milestones) disponibles en un repositorio.                                                |
 | `list_branches`        | Muestra todas las ramas existentes en un repositorio.                                                      |
+| `list_labels`          | Lista todas las etiquetas (labels) disponibles en un repositorio.                                          |
+| `list_pull_requests`   | Lista los pull requests de un repositorio con filtro por estado.                                           |
+| `search_issues_by_label` | Busca issues filtradas por una o más etiquetas específicas.                                               |
 
 ### 2. Gestión de Issues
 
@@ -42,14 +45,44 @@ Este servidor expone las siguientes herramientas para el modelo:
 | `create_issue`             | Crea una nueva issue simple.                                                         | `title`, `body`, `milestone_number`                   |
 | `create_issue_with_labels` | Crea una issue asignando etiquetas desde el inicio.                                  | `title`, `labels` (string separado por comas), `body` |
 | `update_issue`             | Actualiza una issue existente. Permite modificar título, cuerpo, estado y etiquetas. | `issue_number`, `state`, `labels` (lista)             |
+| `assign_issue`             | Asigna una issue a uno o más usuarios.                                               | `issue_number`, `assignees` (string separado por comas) |
+| `close_issue`              | Cierra una issue de forma sencilla.                                                  | `issue_number`                                        |
 
-### 3. Gestión de Ramas y PRs
+### 3. Gestión de Etiquetas (Labels)
 
-| Herramienta           | Descripción                                                                                       | Argumentos Clave                |
-| :-------------------- | :------------------------------------------------------------------------------------------------ | :------------------------------ |
-| `delete_branch`       | Elimina una rama remota. Incluye protecciones para evitar borrar ramas principales por accidente. | `repo_name`, `branch_name`      |
-| `create_test_branch`  | Crea una rama nueva basada en otra (por defecto `main`), útil para pruebas rápidas.               | `branch_name`, `base_branch`    |
-| `manage_pull_request` | Crea un Pull Request entre dos ramas.                                                             | `title`, `head`, `base`, `body` |
+| Herramienta     | Descripción                                                                               | Argumentos Clave                                    |
+| :-------------- | :---------------------------------------------------------------------------------------- | :-------------------------------------------------- |
+| `list_labels`   | Lista todas las etiquetas disponibles.                                                    | `repo_name`                                         |
+| `create_label`  | Crea una nueva etiqueta con color y descripción opcional.                                | `name`, `color` (hex sin #), `description`          |
+| `update_label`  | Actualiza nombre, color y/o descripción de una etiqueta existente.                       | `current_name`, `new_name`, `color`, `description`  |
+| `delete_label`  | Elimina una etiqueta del repositorio.                                                    | `name`                                              |
+
+### 4. Gestión de Milestones (Hitos)
+
+| Herramienta         | Descripción                                                                        | Argumentos Clave                                           |
+| :------------------ | :--------------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| `list_milestones`   | Lista milestones del repositorio.                                                  | `repo_name`, `state` (open/closed)                         |
+| `create_milestone`  | Crea un nuevo milestone con título, descripción y fecha de vencimiento opcional.   | `title`, `description`, `due_on` (ISO8601), `state`       |
+| `update_milestone`  | Actualiza un milestone existente.                                                  | `milestone_number`, `title`, `description`, `due_on`, `state` |
+| `delete_milestone`  | Elimina un milestone del repositorio.                                              | `milestone_number`                                         |
+
+### 5. Gestión de Ramas
+
+| Herramienta      | Descripción                                                                                       | Argumentos Clave                |
+| :--------------- | :------------------------------------------------------------------------------------------------ | :------------------------------ |
+| `list_branches`  | Muestra todas las ramas existentes en un repositorio.                                            | `repo_name`                     |
+| `create_branch`  | Crea una nueva rama desde una rama base (por defecto `main`).                                    | `branch_name`, `base_branch`    |
+| `rename_branch`  | Renombra una rama existente (con protección de ramas críticas).                                  | `old_name`, `new_name`          |
+| `delete_branch`  | Elimina una rama remota. Incluye protecciones para evitar borrar ramas principales por accidente. | `branch_name`                   |
+
+### 6. Gestión de Pull Requests
+
+| Herramienta              | Descripción                                                                               | Argumentos Clave                        |
+| :----------------------- | :---------------------------------------------------------------------------------------- | :-------------------------------------- |
+| `list_pull_requests`     | Lista los pull requests de un repositorio con filtro por estado.                         | `state` (open/closed/all)               |
+| `manage_pull_request`    | Crea un nuevo Pull Request entre dos ramas.                                              | `title`, `head`, `base`, `body`         |
+| `get_pull_request`       | Obtiene los detalles completos de un pull request específico.                            | `pr_number`                             |
+| `update_pull_request`    | Actualiza un PR existente (título, descripción, estado).                                 | `pr_number`, `title`, `body`, `state`   |
 
 ## 🚀 Instalación y Configuración
 
@@ -140,6 +173,12 @@ Una vez conectado, puedes pedirle a tu asistente cosas como:
 - _"Busca issues que hablen de 'autenticación' y resúmemelas."_
 - _"Crea una issue titulada 'Error 500 en endpoint /api/users' con la etiqueta 'bug' y asígnala al milestone actual."_
 - _"Genera un Pull Request de 'feature/nueva-ui' a 'main' con el título 'Rediseño del Dashboard'."_
+- _"Crea las etiquetas 'enhancement', 'documentation' y 'urgent' con colores específicos en nuestro repo."_
+- _"Busca todas las issues abiertas con etiquetas 'bug' y 'critical' en el repo."_
+- _"Crea un milestone 'v1.5 Release' con vencimiento el 31 de diciembre y añádelo a varias issues."_
+- _"Renombra la rama 'feature/old-name' a 'feature/new-name'."_
+- _"Asigna la issue #42 a los usuarios 'alice' y 'bob'."_
+- _"Cierra la issue #100 y lista todos mis PRs abiertos."_
 
 ## 🤝 Contribuciones
 
