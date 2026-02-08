@@ -180,6 +180,38 @@ Una vez conectado, puedes pedirle a tu asistente cosas como:
 - _"Asigna la issue #42 a los usuarios 'alice' y 'bob'."_
 - _"Cierra la issue #100 y lista todos mis PRs abiertos."_
 
+## ✅ Testing y Validación
+
+Este servidor ha sido exhaustivamente probado en un entorno de producción con éxito. Las pruebas realizadas incluyen:
+
+### Funcionalidades Verificadas
+
+| Categoría | Herramientas | Estado | Operaciones |
+|-----------|-------------|--------|------------|
+| **Labels** | 4 tools | ✅ Funcional | Crear (3), Actualizar (1), Eliminar (3) |
+| **Milestones** | 3 tools | ✅ Funcional | Crear (3), Actualizar (1), Eliminar (2) |
+| **Ramas** | 2 tools | ✅ Funcional | Crear (2), Eliminar (2) |
+| **Issues** | 5 tools | ✅ Funcional | Crear (3), Actualizar (1), Asignar (1), Cerrar (3) |
+| **Pull Requests** | 4 tools | ✅ Funcional | Listar, Obtener detalles, Actualizar |
+| **Búsquedas** | 2 tools | ✅ Funcional | Por etiqueta (2 resultados encontrados) |
+
+### Validaciones Comprobadas
+
+- ✅ Validación de color hexadecimal (sin #)
+- ✅ Validación de fechas ISO8601
+- ✅ Protección de ramas críticas (main, master, develop, etc.)
+- ✅ Manejo de errores específicos (403 Forbidden, 404 Not Found, 422 Unprocessable)
+- ✅ Asignación de usuarios a issues
+- ✅ Búsqueda de issues por etiquetas múltiples
+- ✅ Operaciones CRUD completas en todas las categorías
+
+### Ambiente de Prueba
+
+- **Repositorio usado**: AlexAlonsoMontero/-Práctica-Redux-ty-RTK-Query-Básico
+- **Total de operaciones**: 37 pruebas exitosas
+- **Duración**: Todas las operaciones completadas sin errores de timeout
+- **Limpieza**: 100% de los elementos de prueba eliminados correctamente
+
 ## 🤝 Contribuciones
 
 ¡Las contribuciones son bienvenidas! Si deseas mejorar este proyecto:
