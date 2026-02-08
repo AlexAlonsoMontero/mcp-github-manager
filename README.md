@@ -243,9 +243,9 @@ Validaciones aplicadas:
 
 | Herramienta | Parámetros Clave | Descripción |
 |----------|-----------|-------------|
-| `create_issue` | `title`, `body` (opt) | Crea nueva issue |
-| `create_issue_with_labels` | `title`, `labels` (CSV) | Crea issue con etiquetas |
-| `update_issue` | `issue_number`, `title`/`body`/`state`/`labels` | Actualiza campos |
+| `create_issue` | `title`, `body` (opt), `milestone_number` (opt) | Crea nueva issue |
+| `create_issue_with_labels` | `title`, `labels` (CSV), `milestone_number` (opt) | Crea issue con etiquetas |
+| `update_issue` | `issue_number`, `title`/`body`/`state`/`labels`/`milestone_number` | Actualiza campos o asigna milestone |
 | `assign_issue` | `issue_number`, `assignees` (CSV) | Asigna a usuario(s) |
 | `close_issue` | `issue_number` | Cierra una issue |
 
@@ -400,13 +400,20 @@ call_tool("search_issue",
     query="webhook"
 )
 
-# Actualizar
+# Actualizar (título, estado, etiquetas)
 call_tool("update_issue",
     repo_name="mcp-py-github",
     issue_number=42,
     title="[En Progreso] Añadir soporte",
     state="open",
     labels=["enhancement", "in-progress"]
+)
+
+# Asignar a un milestone
+call_tool("update_issue",
+    repo_name="mcp-py-github",
+    issue_number=42,
+    milestone_number=3  # Asigna a milestone #3 (ej: v2.0)
 )
 ```
 

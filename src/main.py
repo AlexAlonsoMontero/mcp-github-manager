@@ -120,11 +120,13 @@ def update_issue(
     title: Optional[str] = None, 
     body: Optional[str] = None, 
     state: Optional[str] = None,
-    labels: Optional[List[str]] = None
+    labels: Optional[List[str]] = None,
+    milestone_number: Optional[int] = None
 ) -> str:
     """
-    Actualiza cualquier campo de una issue: título, descripción, estado o etiquetas.
+    Actualiza cualquier campo de una issue: título, descripción, estado, etiquetas o milestone.
     :param labels: Lista de nombres de etiquetas, ej: ["bug", "priority"]
+    :param milestone_number: ID numérico del milestone (opcional).
     """
     try:
         repo = gh.get_repo(_get_full_repo_name(repo_name))
@@ -136,6 +138,14 @@ def update_issue(
         if body: edit_kwargs['body'] = body
         if state: edit_kwargs['state'] = state
         if labels is not None: edit_kwargs['labels'] = labels
+        
+        # Manejar milestone
+        if milestone_number is not None:
+            try:
+                milestone = repo.get_milestone(number=milestone_number)
+                edit_kwargs['milestone'] = milestone
+            except GithubException:
+                return f"❌ Error: El milestone #{milestone_number} no existe en el repositorio {repo_name}."
 
         if not edit_kwargs:
             return "⚠️ No se proporcionaron campos para actualizar."
